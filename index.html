@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Happy New Year 2027 - Chúc Mừng Năm Mới Gia Đình</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Silkscreen for crisp pixel English display; VT323 supports full Vietnamese diacritics -->
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Subtle background decorative layer (twinkling stars & gold sparkles) -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Sound Toggle (always clickable above overlay) -->
+  <button
+    id="sound-toggle"
+    class="pixel-btn sound-btn"
+    type="button"
+    aria-label="Bật hoặc tắt âm thanh"
+    aria-pressed="false"
+    title="Bật/Tắt âm thanh 8-bit"
+  >
+    <svg id="sound-icon" class="pixel-icon" viewBox="0 0 16 16" width="24" height="24" shape-rendering="crispEdges" aria-hidden="true">
+      <!-- Speaker base -->
+      <rect x="2" y="6" width="2" height="4" fill="#FFD700" />
+      <rect x="4" y="5" width="1" height="6" fill="#FFD700" />
+      <rect x="5" y="4" width="1" height="8" fill="#FFD700" />
+      <rect x="6" y="3" width="1" height="10" fill="#FFF2B2" />
+      <rect x="7" y="3" width="1" height="10" fill="#FFD700" />
+      <!-- Sound waves (visible when ON) -->
+      <g id="icon-waves">
+        <rect x="10" y="5" width="1" height="6" fill="#FFD700" />
+        <rect x="12" y="3" width="1" height="2" fill="#FFF2B2" />
+        <rect x="13" y="5" width="1" height="6" fill="#FFD700" />
+        <rect x="12" y="11" width="1" height="2" fill="#FFF2B2" />
+      </g>
+      <!-- Mute X (visible when OFF) -->
+      <g id="icon-mute">
+        <rect x="10" y="5" width="1" height="1" fill="#FF3B5C" />
+        <rect x="11" y="6" width="1" height="1" fill="#FF3B5C" />
+        <rect x="12" y="7" width="1" height="2" fill="#FF3B5C" />
+        <rect x="13" y="6" width="1" height="1" fill="#FF3B5C" />
+        <rect x="14" y="5" width="1" height="1" fill="#FF3B5C" />
+        <rect x="10" y="10" width="1" height="1" fill="#FF3B5C" />
+        <rect x="11" y="9" width="1" height="1" fill="#FF3B5C" />
+        <rect x="13" y="9" width="1" height="1" fill="#FF3B5C" />
+        <rect x="14" y="10" width="1" height="1" fill="#FF3B5C" />
+      </g>
+    </svg>
+    <span id="sound-label" class="sound-label">OFF</span>
+  </button>
+
+  <!-- Main Celebration Scene -->
+  <main class="scene">
+    <!-- Top Banner / Title -->
+    <header class="hero-header">
+      <div class="year-badge" aria-hidden="true">✦ NEW YEAR · 2027 ✦</div>
+      <h1 class="hero-title" id="hero-title">HAPPY NEW YEAR 2027</h1>
+      <p class="hero-subtitle">Chúc Mừng Năm Mới Gia Đình Yêu Thương</p>
+    </header>
+
+    <!-- Family Pixel Portrait Stage -->
+    <section class="portrait-section" aria-label="Chân dung pixel art gia đình mặc áo dài">
+      <div class="portrait-frame pixel-panel">
+        <canvas id="family-canvas" width="224" height="104" title="Chạm để cả nhà cùng nhảy vui vẻ!" aria-label="Gia đình 4 người mặc áo dài truyền thống"></canvas>
+        <div class="family-labels" id="family-labels" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- Main New Year Wish Dialog Card -->
+    <section class="dialog-section" aria-label="Lời chúc năm mới 2027">
+      <div
+        id="wish-dialog"
+        class="dialog-card pixel-panel"
+        role="button"
+        tabindex="0"
+        title="Nhấn để hiện toàn bộ lời chúc ngay lập tức"
+      >
+        <div class="dialog-header">
+          <span class="dialog-speaker">♥ LỜI CHÚC ĐẦU NĂM ♥</span>
+          <span id="dialog-hint" class="dialog-hint">Chạm để hiện hết</span>
+        </div>
+        <p class="wish-text" aria-live="polite">
+          <span id="wish-typed"></span><span id="wish-cursor" class="wish-cursor" aria-hidden="true">▌</span>
+        </p>
+        <div class="dialog-footer" aria-hidden="true">
+          <span id="continue-arrow" class="continue-arrow">▼</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Celebration CTA -->
+    <div class="cta-row">
+      <button id="celebrate-btn" class="pixel-btn celebrate-btn" type="button">
+        <span class="btn-sparkle" aria-hidden="true">✦</span>
+        <span>Bắn thêm pháo hoa &amp; Mưa tiền!</span>
+        <span class="btn-sparkle" aria-hidden="true">✦</span>
+      </button>
+    </div>
+
+    <footer class="scene-footer">
+      <span>★ Made with love for Family · 2027 ★</span>
+    </footer>
+  </main>
+
+  <!-- Dedicated Top-Level Fixed Overlay Canvas for ALL Fireworks, Cash Bills & Gold Coins -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <script src="app.js"></script>
+</body>
+</html>
